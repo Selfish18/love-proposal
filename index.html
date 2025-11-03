@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine?</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;600&display=swap");
+
+        body {
+            font-family: "Mali", sans-serif;
+            background-color: #f8f8f8;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #c2185b;
+        }
+
+        .valentine-image {
+            width: 280px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+            animation: fadeInHeart 2s ease, pulse 2s infinite alternate;
+        }
+
+        @keyframes fadeInHeart {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 10px rgba(255, 105, 180, 0.5); }
+            to { box-shadow: 0 0 30px rgba(255, 20, 147, 0.9); }
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        #yesButton {
+            background-color: #3cb371;
+        }
+
+        #noButton {
+            background-color: #c2185b;
+        }
+
+        #yesButton:hover {
+            background-color: #32925d;
+        }
+
+        #noButton:hover {
+            background-color: #9b144a;
+        }
+
+        #responseMessage {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #3c3c3c;
+        }
+
+        .falling-emoji {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Will You Be Mine? 🌹</h1>
+    <img src="love-heart.png" alt="Heart Image" class="valentine-image">
+    <div>
+        <button id="yesButton">Yes ❤️</button>
+        <button id="noButton">No 💔</button>
+    </div>
+    <div id="responseMessage"></div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const yesButton = document.getElementById("yesButton");
+            const noButton = document.getElementById("noButton");
+            const responseMessage = document.getElementById("responseMessage");
+
+            const questions = [
+                "Are you sure?", "Are you really sure??", "Think again?", 
+                "Don't believe in second chances?", "I'll be sad 😿", 
+                "Maybe we can talk about it?", "Please give me a chance! 🙏"
+            ];
+
+            let questionIndex = 0;
+
+            yesButton.addEventListener("click", function () {
+                responseMessage.innerText = "Yepppie, I Love youuuuu ❤️";
+                noButton.style.display = "none";
+            });
+
+            noButton.addEventListener("click", function () {
+                noButton.innerText = questions[questionIndex];
+                questionIndex = (questionIndex + 1) % questions.length;
+
+                // Make multiple crying cat emojis fall
+                const emojiCount = 3; // number of emojis per click
+                for (let i = 0; i < emojiCount; i++) {
+                    const emoji = document.createElement("div");
+                    emoji.classList.add("falling-emoji");
+                    emoji.innerText = "😭";
+                    emoji.style.left = Math.random() * window.innerWidth + "px";
+                    emoji.style.top = "-50px";
+                    document.body.appendChild(emoji);
+
+                    // Animate falling
+                    const fallDuration = 2 + Math.random() * 2; // 2-4 seconds
+                    emoji.style.transition = `top ${fallDuration}s linear, opacity ${fallDuration}s linear`;
+                    setTimeout(() => {
+                        emoji.style.top = window.innerHeight + "px";
+                        emoji.style.opacity = 0;
+                    }, 50);
+
+                    // Remove after animation
+                    setTimeout(() => emoji.remove(), fallDuration * 1000 + 50);
+                }
+            });
+
+            // Confetti effect
+            function createConfetti() {
+                const confettiCount = 50;
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement("div");
+                    confetti.style.position = "absolute";
+                    confetti.style.width = "10px";
+                    confetti.style.height = "10px";
+                    confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+                    confetti.style.left = Math.random() * window.innerWidth + "px";
+                    confetti.style.top = "-20px";
+                    confetti.style.opacity = Math.random();
+                    confetti.style.borderRadius = "50%";
+                    confetti.style.animation = `fall ${2+Math.random()*3}s linear forwards`;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 5000);
+                }
+            }
+
+            setInterval(createConfetti, 500);
+
+            const styleSheet = document.createElement("style");
+            styleSheet.innerHTML = `
+                @keyframes fall {
+                    to { transform: translateY(100vh); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+        });
+    </script>
+</body>
+</html>
